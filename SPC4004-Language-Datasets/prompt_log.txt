@@ -1,0 +1,57 @@
+Prompt Log — SPC4004 Assessment 3
+
+Tool used: Claude
+
+================================================================================
+Prompt 1 — Classification categories
+================================================================================
+Prompt:
+"I have a project analysing what informal language features appear in the top 100 global Spotify titles. Can you suggest a list of these features with examples so that I can analyse my dataset."
+
+Output received (summarised): 
+Claude produced a table of suggested features, summarized below:
+
+| Feature                  | Description                          | Example                              |
+|--------------------------|--------------------------------------|--------------------------------------|
+| Orthographic stylisation | Non-standard capitalisation          | back to friends, WHERE IS MY HUSBAND!|
+| Phonological reduction   | Informal spoken contractions         | Choosin', gonna                      |
+| Texting conventions      | Abbreviations, number substitution   | STFU, 4ever                          |
+| Expressive punctuation   | Punctuation for emotional emphasis   | why???, wait...                      |
+| Conversational phrasing  | Pronouns, informal syntax            | What Did I Miss?, Man I Need         |
+| Emoji/symbol use         | Visual markers from digital comms    | Various                              |
+| Slang/colloquialisms     | Informal vocabulary                  | Various                              |
+
+Manual review: 
+The list was broader than necessary for a small rule-based project. I narrowed it to four workable categories — letter stylisation, expressive punctuation, texting conventions, and conversational phrasing — removing categories like emoji use and slang that were either absent from the dataset or too subjective to operationalise consistently.
+
+================================================================================
+Prompt 2 — Dataset filtering criteria
+================================================================================
+Prompt:
+"Can you suggest filtering criteria for cleaning a dataset of song titles for a linguistics project?"
+
+Output received (summarised): 
+Claude suggested removing duplicates, non-English titles, purely numeric titles, and titles containing no alphabetic characters.
+
+Manual review: 
+These criteria were appropriate and were implemented in the cleaning pipeline. However, automated rules could not resolve ambiguous cases such as KOKO, DtMF, and NUEVAYoL, which required manual inspection and judgement before exclusion.
+
+================================================================================
+Prompt 3 — Coding assistance for edge cases
+================================================================================
+Prompt:
+"My Python code is not detecting stylised concatenated titles like 'iloveitiloveitiloveit' — how can I handle this edge case in my letter_stylisation function?"
+
+Output received (summarised): 
+Claude suggested adding a condition to catch long strings (over 10 characters) with no spaces and fully lowercase characters, on the basis that deliberate concatenation without spaces is a form of orthographic stylisation distinct from standard titling conventions. The suggested logic was:
+
+if title == title.lower() and " " not in title and len(title) > 10:
+    return True
+
+Manual review: 
+This condition was added to the letter_stylisation function. However, it was noted that this heuristic could potentially misclassify other single-word lowercase titles, so results involving this condition were manually checked against the dataset.
+
+================================================================================
+General note on AI use
+================================================================================
+All AI outputs were critically evaluated before use. Automated classification still failed to capture phonological reductions such as Choosin' and misclassified acronyms such as WNBA as letter stylisation. These cases were identified through manual review, illustrating that human judgement remained essential throughout the classification process.
